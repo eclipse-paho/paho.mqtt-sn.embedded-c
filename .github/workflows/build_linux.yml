@@ -31,3 +31,15 @@ jobs:
         run: |
           cd build.paho
           cpack --verbose
+
+  build-dtls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+      - name: Install OpenSSL headers
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev
+      - name: Build both DTLS gateways
+        run: |
+          cmake -S . -B build-dtls -DSENSORNET=dtls
+          cmake --build build-dtls --target MQTT-SNGateway MQTT-SN2Gateway
