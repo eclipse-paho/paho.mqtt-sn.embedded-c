@@ -318,7 +318,7 @@ Connections::~Connections()
     {
         for (int i = 0; i < _numfds; i++)
         {
-            if (_ssls[i] > 0)
+            if (_ssls[i] != nullptr)
             {
                 SSL_shutdown(_ssls[i]);
                 SSL_free(_ssls[i]);
@@ -426,7 +426,7 @@ void Connections::close(int index)
         }
     }
 
-    if (ssl > 0)
+    if (ssl != nullptr)
     {
         _numfds--;
         SSL_shutdown(ssl);
