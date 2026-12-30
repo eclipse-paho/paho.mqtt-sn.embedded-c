@@ -33,3 +33,12 @@ ADD_EXECUTABLE(
 )
 
 TARGET_LINK_LIBRARIES(test2 MQTTSNPacket)
+
+ADD_EXECUTABLE(
+  test_connack
+  test_connack.c
+)
+
+TARGET_LINK_LIBRARIES(test_connack MQTTSNPacket)
+
+ADD_TEST(NAME test_connack COMMAND test_connack)
